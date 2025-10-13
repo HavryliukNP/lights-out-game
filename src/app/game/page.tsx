@@ -2,6 +2,8 @@
 
 import { useLightsOutGame } from '@/hooks/useLightsOutGame';
 import styles from '../page.module.css';
+import { Modal } from '@/components/ui/Modal';
+import Link from 'next/link';
 
 const Cell = ({ isOn, onClick }: { isOn: boolean; onClick: () => void }) => {
     return (
@@ -23,27 +25,33 @@ export default function GamePage() {
                 <span>Moves: {moves}</span>
             </div>
 
-            {isWon ? (
-                <div className={styles.winMessage}>
-                    <h2>You Won!</h2>
-                    <button onClick={restartGame} className={styles.button} style={{marginTop: '20px'}}>Restart</button>
+            <div className={styles.board}>
+                {board.map((row, rowIndex) => (
+                    <div key={rowIndex} className={styles.boardRow}>
+                        {row.map((cellIsOn, colIndex) => (
+                            <Cell
+                                key={`${rowIndex}-${colIndex}`}
+                                isOn={cellIsOn}
+                                onClick={() => handleCellClick(rowIndex, colIndex)}
+                            />
+                        ))}
+                    </div>
+                ))}
+            </div>
+
+            <Modal isOpen={isWon}>
+                <h2>You Won!</h2>
+                <p>You completed the puzzle in {moves} moves.</p>
+                <div style={{ display: 'flex', gap: '15px', marginTop: '20px' }}>
+                    <button onClick={restartGame} className={styles.button}>
+                        Restart Level
+                    </button>
+                    <Link href="/">
+                        <button className={styles.button}>Change Settings</button>
+                    </Link>
                 </div>
-            ) : (
-                <div className={styles.board}>
-                    {board.map((row, rowIndex) => (
-                        <div key={rowIndex} className={styles.boardRow}>
-                            {row.map((cellIsOn, colIndex) => (
-                                <Cell
-                                    key={`${rowIndex}-${colIndex}`}
-                                    isOn={cellIsOn}
-                                    onClick={() => handleCellClick(rowIndex, colIndex)}
-                                />
-                            ))}
-                        </div>
-                    ))}
-                </div>
-            )}
-            {!isWon && <button onClick={restartGame} style={{marginTop: '20px'}}>Restart</button>}
+            </Modal>
+
         </main>
     );
 }

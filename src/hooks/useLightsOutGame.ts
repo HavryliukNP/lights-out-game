@@ -1,20 +1,21 @@
 import { useState, useEffect } from 'react';
-
-const BOARD_SIZE = 5;
+import { useSettings } from '@/context/SettingsContext';
 
 export const useLightsOutGame = () => {
+    const { settings } = useSettings();
+    const { boardSize } = settings;
     const [board, setBoard] = useState<boolean[][]>([]);
     const [moves, setMoves] = useState(0);
     const [isWon, setIsWon] = useState(false);
 
     const createBoard = () => {
-        let newBoard = Array.from({ length: BOARD_SIZE }, () =>
-            Array(BOARD_SIZE).fill(false)
+        let newBoard = Array.from({ length: boardSize }, () =>
+            Array(boardSize).fill(false)
         );
 
-        for (let i = 0; i < Math.floor(BOARD_SIZE * BOARD_SIZE / 3); i++) {
-            const randomRow = Math.floor(Math.random() * BOARD_SIZE);
-            const randomCol = Math.floor(Math.random() * BOARD_SIZE);
+        for (let i = 0; i < Math.floor(boardSize * boardSize / 3); i++) {
+            const randomRow = Math.floor(Math.random() * boardSize);
+            const randomCol = Math.floor(Math.random() * boardSize);
             newBoard = toggleLights(newBoard, randomRow, randomCol);
         }
 
@@ -35,7 +36,7 @@ export const useLightsOutGame = () => {
         ];
 
         positionsToToggle.forEach(([r, c]) => {
-            if (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE) {
+            if (r >= 0 && r < boardSize && c >= 0 && c < boardSize) {
                 boardCopy[r][c] = !boardCopy[r][c];
             }
         });
@@ -53,7 +54,7 @@ export const useLightsOutGame = () => {
 
     useEffect(() => {
         createBoard();
-    }, []);
+    }, [boardSize]);
 
     useEffect(() => {
         const hasLightOn = board.some(row => row.some(cell => cell === true));
