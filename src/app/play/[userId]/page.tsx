@@ -1,7 +1,8 @@
 'use client';
 
+import { use } from 'react';
 import { useLightsOutGame } from '@/hooks/useLightsOutGame';
-import styles from '../page.module.css';
+import styles from './GamePage.module.css';
 import { Modal } from '@/components/ui/Modal';
 import Link from 'next/link';
 
@@ -14,8 +15,9 @@ const Cell = ({ isOn, onClick }: { isOn: boolean; onClick: () => void }) => {
     );
 };
 
+export default function GamePage({ params }: { params: Promise<{ userId: string }> }) {
+    const { userId } = use(params);
 
-export default function GamePage() {
     const { board, moves, isWon, handleCellClick, restartGame } = useLightsOutGame();
 
     return (
@@ -43,15 +45,14 @@ export default function GamePage() {
                 <h2>You Won!</h2>
                 <p>You completed the puzzle in {moves} moves.</p>
                 <div style={{ display: 'flex', gap: '15px', marginTop: '20px' }}>
-                    <button onClick={restartGame} className={styles.button}>
+                    <button onClick={restartGame} className="button-global">
                         Restart Level
                     </button>
                     <Link href="/">
-                        <button className={styles.button}>Change Settings</button>
+                        <button className="button-global">Change Settings</button>
                     </Link>
                 </div>
             </Modal>
-
         </main>
     );
 }

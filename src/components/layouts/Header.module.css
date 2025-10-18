@@ -1,0 +1,33 @@
+.header {
+    width: 100%;
+    padding: 1rem 2rem;
+    background-color: var(--surface-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.logo h1 {
+    font-size: 1.2em;
+}
+
+.nav a {
+    color: var(--text-color);
+    margin-left: 1.5rem;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: var(--primary-color);
+}
