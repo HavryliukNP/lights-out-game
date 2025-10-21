@@ -3,46 +3,36 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useForm, SubmitHandler } from 'react-hook-form';
-import { useSettings } from '@/context/SettingsContext';
+import { useGameStore } from '@/store/useGameStore';
 import { getUserId } from '@/utils/userId';
 import { useRouter } from 'next/navigation';
 import styles from './page.module.css';
 
-type FormInputs = {
-    boardSize: number;
-};
+type FormInputs = { boardSize: number; };
 
 export default function HomePage() {
-    const { settings, saveSettings } = useSettings();
+    const { boardSize, setBoardSize } = useGameStore();
+
     const [userId, setUserId] = useState<string>('');
     const router = useRouter();
 
-    useEffect(() => {
-        setUserId(getUserId());
-    }, []);
+    useEffect(() => { setUserId(getUserId()); }, []);
 
     const { register, handleSubmit } = useForm<FormInputs>({
-        values: {
-            boardSize: settings.boardSize,
-        },
+        values: { boardSize },
     });
 
     const onSubmit: SubmitHandler<FormInputs> = (data) => {
-        saveSettings({ boardSize: Number(data.boardSize) });
-
+        setBoardSize(Number(data.boardSize));
         if (userId) {
             router.push(`/play/${userId}`);
-        } else {
-            alert("Could not determine user ID. Please refresh the page.");
         }
     };
 
     if (!userId) {
         return (
             <main className={styles.main}>
-                <div className={styles.container}>
-                    <h1>Loading User Session...</h1>
-                </div>
+                <div className={styles.container}><h1>Loading User Session...</h1></div>
             </main>
         );
     }
@@ -58,15 +48,12 @@ export default function HomePage() {
                         <option value="5">Medium (5x5)</option>
                         <option value="7">Hard (7x7)</option>
                     </select>
-
                     <button type="submit" className="button-global">Play</button>
                 </form>
-
                 <p style={{ marginTop: '20px' }}>
-                    or <Link href={`/play/${userId}`} className={styles.continueLink}>Continue with current settings ({settings.boardSize}x{settings.boardSize})</Link>
+                    or <Link href={`/play/${userId}`} className={styles.continueLink}>Continue with current settings ({boardSize}x{boardSize})</Link>
                 </p>
             </div>
         </main>
     );
 }
-
